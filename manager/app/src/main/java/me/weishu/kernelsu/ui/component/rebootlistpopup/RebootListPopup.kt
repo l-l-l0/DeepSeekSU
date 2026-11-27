@@ -60,7 +60,8 @@ fun rememberRebootAction(): (String) -> Unit {
 @Composable
 fun RebootListPopup() {
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> RebootListPopupMiuix()
+        UiMode.Miuix -> RebootListPopupMiuix()
+        UiMode.Coui -> RebootListPopupCoui()
         UiMode.Material -> RebootListPopupMaterial()
     }
 }

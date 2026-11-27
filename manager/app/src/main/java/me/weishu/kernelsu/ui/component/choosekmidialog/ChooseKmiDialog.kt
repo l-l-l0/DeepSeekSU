@@ -11,7 +11,8 @@ fun ChooseKmiDialog(
     onSelected: (String?) -> Unit
 ) {
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> ChooseKmiDialogMiuix(show, onDismissRequest, onSelected)
+        UiMode.Miuix -> ChooseKmiDialogMiuix(show, onDismissRequest, onSelected)
+        UiMode.Coui -> ChooseKmiDialogCoui(show, onDismissRequest, onSelected)
         UiMode.Material -> ChooseKmiDialogMaterial(show, onDismissRequest, onSelected)
     }
 }

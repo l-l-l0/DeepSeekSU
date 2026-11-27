@@ -14,7 +14,8 @@ fun StatusTag(
     contentColor: Color
 ) {
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> StatusTagMiuix(label, modifier, backgroundColor, contentColor)
+        UiMode.Miuix -> StatusTagMiuix(label, modifier, backgroundColor, contentColor)
+        UiMode.Coui -> StatusTagCoui(label, modifier, backgroundColor, contentColor)
         UiMode.Material -> StatusTagMaterial(label, modifier, backgroundColor, contentColor)
     }
 }
