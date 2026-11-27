@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.suqi8.coui.kmp.basic.SnackbarHostState as CouiSnackbarHostState
 import kotlinx.coroutines.launch
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.LocalUiMode
@@ -36,6 +37,7 @@ fun AppProfileTemplateScreen() {
     val requestKey = "template_edit"
     val snackBarHost = remember { SnackbarHostState() }
     val miuixSnackbarHost = remember { MiuixSnackbarHostState() }
+    val couiSnackbarHost = remember { CouiSnackbarHostState() }
 
     LaunchedEffect(Unit) {
         if (screenState.templateList.isEmpty()) {
@@ -46,7 +48,7 @@ fun AppProfileTemplateScreen() {
     LaunchedEffect(Unit) {
         navigator.observeResult<Boolean>(requestKey).collect { success ->
             if (success) {
-                if (uiMode == UiMode.Miuix) {
+                if (uiMode == UiMode.Miuix || uiMode == UiMode.Coui) {
                     navigator.clearResult(requestKey)
                 }
                 viewModel.fetchTemplates()
@@ -60,10 +62,10 @@ fun AppProfileTemplateScreen() {
 
     fun showMessage(message: String) {
         scope.launch {
-            if (uiMode == UiMode.Material) {
-                snackBarHost.showSnackbar(message)
-            } else {
-                miuixSnackbarHost.showSnackbar(message)
+            when (uiMode) {
+                UiMode.Material -> snackBarHost.showSnackbar(message)
+                UiMode.Coui -> couiSnackbarHost.showSnackbar(message)
+                UiMode.Miuix -> miuixSnackbarHost.showSnackbar(message)
             }
         }
     }
@@ -135,10 +137,16 @@ fun AppProfileTemplateScreen() {
     )
 
     when (uiMode) {
-        UiMode.Miuix, UiMode.Coui -> AppProfileTemplateScreenMiuix(
+        UiMode.Miuix -> AppProfileTemplateScreenMiuix(
             state = uiState,
             actions = actions,
             snackBarHost = miuixSnackbarHost,
+        )
+
+        UiMode.Coui -> AppProfileTemplateScreenCoui(
+            state = uiState,
+            actions = actions,
+            snackBarHost = couiSnackbarHost,
         )
 
         UiMode.Material -> AppProfileTemplateScreenMaterial(

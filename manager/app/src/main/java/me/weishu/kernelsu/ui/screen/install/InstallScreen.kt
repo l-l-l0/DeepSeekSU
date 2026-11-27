@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.dropUnlessResumed
+import io.github.suqi8.coui.kmp.basic.SnackbarHostState as CouiSnackbarHostState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -48,6 +49,7 @@ fun InstallScreen() {
     val context = LocalContext.current
     val snackbarHost = remember { SnackbarHostState() }
     val miuixSnackbarHost = remember { MiuixSnackbarHostState() }
+    val couiSnackbarHost = remember { CouiSnackbarHostState() }
     val uiMode = LocalUiMode.current
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
@@ -112,10 +114,10 @@ fun InstallScreen() {
 
     fun showMessage(message: String) {
         scope.launch {
-            if (uiMode == UiMode.Material) {
-                snackbarHost.showSnackbar(message)
-            } else {
-                miuixSnackbarHost.showSnackbar(message)
+            when (uiMode) {
+                UiMode.Material -> snackbarHost.showSnackbar(message)
+                UiMode.Coui -> couiSnackbarHost.showSnackbar(message)
+                UiMode.Miuix -> miuixSnackbarHost.showSnackbar(message)
             }
         }
     }
@@ -289,7 +291,8 @@ fun InstallScreen() {
     )
 
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> InstallScreenMiuix(state, actions, miuixSnackbarHost)
+        UiMode.Miuix -> InstallScreenMiuix(state, actions, miuixSnackbarHost)
+        UiMode.Coui -> InstallScreenCoui(state, actions, couiSnackbarHost)
         UiMode.Material -> InstallScreenMaterial(state, actions, snackbarHost)
     }
 }
