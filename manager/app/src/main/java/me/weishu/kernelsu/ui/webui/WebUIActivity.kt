@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import io.github.suqi8.coui.kmp.basic.InfiniteProgressIndicator as CouiInfiniteProgressIndicator
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
@@ -118,12 +119,21 @@ private fun MainContent(activity: ComponentActivity, onFinish: () -> Unit) {
 @Composable
 private fun LoadingContent() {
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> {
+        UiMode.Miuix -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
                 InfiniteProgressIndicator()
+            }
+        }
+
+        UiMode.Coui -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CouiInfiniteProgressIndicator()
             }
         }
 

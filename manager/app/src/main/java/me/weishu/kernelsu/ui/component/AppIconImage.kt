@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import io.github.suqi8.coui.kmp.theme.COUITheme
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.util.AppIconCache
@@ -105,7 +106,8 @@ fun AppIconImage(
 private fun PlaceHolderBox(modifier: Modifier = Modifier) {
     val containerColor = when (LocalUiMode.current) {
         UiMode.Material -> MaterialTheme.colorScheme.secondaryContainer
-        UiMode.Miuix, UiMode.Coui -> MiuixTheme.colorScheme.secondaryContainer
+        UiMode.Miuix -> MiuixTheme.colorScheme.secondaryContainer
+        UiMode.Coui -> COUITheme.colorScheme.secondaryContainer
     }
 
     Box(

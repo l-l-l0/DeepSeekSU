@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import io.github.suqi8.coui.kmp.theme.COUITheme
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -27,7 +28,8 @@ object MonetColorsProvider {
     @Composable
     fun UpdateCss(materialColorScheme: ColorScheme? = null) {
         when (LocalUiMode.current) {
-            UiMode.Miuix, UiMode.Coui -> UpdateCssMiuix()
+            UiMode.Miuix -> UpdateCssMiuix()
+            UiMode.Coui -> UpdateCssCoui()
             UiMode.Material -> UpdateCssMaterial(materialColorScheme ?: MaterialTheme.colorScheme)
         }
     }
@@ -83,6 +85,71 @@ object MonetColorsProvider {
                 "filledCardContainerColor" to colorScheme.primaryContainer.toCssValue(),
                 "filledCardDisabledContentColor" to colorScheme.onSurfaceVariantSummary.toCssValue(),
                 "filledCardDisabledContainerColor" to colorScheme.surfaceVariant.toCssValue()
+            )
+
+            colorsCss.set(monetColors.toCssVars())
+        }
+    }
+
+    /**
+     * COUI (ColorOS 17) mapping of the same CSS variables.
+     *
+     * COUI has no M3 `onSecondary`, `tertiary` or `surfaceVariant` roles, so those take the nearest
+     * COUI slot: `labelOnColor` for labels on the vivid accents, `secondaryVariant` for the third
+     * accent, `containerTheme` for the primary container, and `cardPressed` for the faintly darker
+     * fill M3 calls `surfaceVariant`.
+     */
+    @Composable
+    private fun UpdateCssCoui() {
+        val colorScheme = COUITheme.colorScheme
+
+        LaunchedEffect(colorScheme) {
+            val monetColors = mapOf(
+                "primary" to colorScheme.primary.toCssValue(),
+                "onPrimary" to colorScheme.onPrimary.toCssValue(),
+                "primaryContainer" to colorScheme.containerTheme.toCssValue(),
+                "onPrimaryContainer" to colorScheme.labelOnColor.toCssValue(),
+                "inversePrimary" to colorScheme.containerThemeHalftone.toCssValue(),
+                "secondary" to colorScheme.secondary.toCssValue(),
+                "onSecondary" to colorScheme.labelOnColor.toCssValue(),
+                "secondaryContainer" to colorScheme.secondaryContainer.toCssValue(),
+                "onSecondaryContainer" to colorScheme.labelPrimary.toCssValue(),
+                "tertiary" to colorScheme.secondaryVariant.toCssValue(),
+                "onTertiary" to colorScheme.containerTheme.toCssValue(),
+                "tertiaryContainer" to colorScheme.containerTheme.toCssValue(),
+                "onTertiaryContainer" to colorScheme.labelOnColor.toCssValue(),
+                "background" to colorScheme.background.toCssValue(),
+                "onBackground" to colorScheme.labelPrimary.toCssValue(),
+                "surface" to colorScheme.surface.toCssValue(),
+                "tonalSurface" to colorScheme.cardBackground.toCssValue(),
+                "onSurface" to colorScheme.labelPrimary.toCssValue(),
+                "surfaceVariant" to colorScheme.cardPressed.toCssValue(),
+                "onSurfaceVariant" to colorScheme.labelSecondaryVariant.toCssValue(),
+                "surfaceTint" to colorScheme.primary.toCssValue(),
+                "inverseSurface" to colorScheme.disabledNeutral.toCssValue(),
+                "inverseOnSurface" to colorScheme.cardBackground.toCssValue(),
+                "error" to colorScheme.error.toCssValue(),
+                "onError" to colorScheme.onError.toCssValue(),
+                "errorContainer" to colorScheme.errorTextBg.toCssValue(),
+                "onErrorContainer" to colorScheme.error.toCssValue(),
+                "outline" to colorScheme.outline.toCssValue(),
+                "outlineVariant" to colorScheme.divider.toCssValue(),
+                "scrim" to colorScheme.mask.toCssValue(),
+                "surfaceBright" to colorScheme.surface.toCssValue(),
+                "surfaceDim" to colorScheme.surface.toCssValue(),
+                "surfaceContainer" to colorScheme.cardBackground.toCssValue(),
+                "surfaceContainerHigh" to colorScheme.cardPressed.toCssValue(),
+                "surfaceContainerHighest" to colorScheme.surfaceContainerHighest.toCssValue(),
+                "surfaceContainerLow" to colorScheme.cardBackground.toCssValue(),
+                "surfaceContainerLowest" to colorScheme.background.toCssValue(),
+                "filledTonalButtonContentColor" to colorScheme.labelOnColor.toCssValue(),
+                "filledTonalButtonContainerColor" to colorScheme.secondaryContainer.toCssValue(),
+                "filledTonalButtonDisabledContentColor" to colorScheme.labelSecondaryVariant.toCssValue(),
+                "filledTonalButtonDisabledContainerColor" to colorScheme.cardPressed.toCssValue(),
+                "filledCardContentColor" to colorScheme.labelOnColor.toCssValue(),
+                "filledCardContainerColor" to colorScheme.containerTheme.toCssValue(),
+                "filledCardDisabledContentColor" to colorScheme.labelSecondaryVariant.toCssValue(),
+                "filledCardDisabledContainerColor" to colorScheme.cardPressed.toCssValue()
             )
 
             colorsCss.set(monetColors.toCssVars())

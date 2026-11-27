@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
+import io.github.suqi8.coui.kmp.theme.COUITheme
 import me.weishu.kernelsu.data.registry.RegistryUrls
 import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.LocalUiMode
@@ -518,25 +519,49 @@ private fun getMarkdownColors(containerColor: androidx.compose.ui.graphics.Color
             )
         }
 
-        UiMode.Miuix, UiMode.Coui -> {
-            val bgArgb = containerColor?.toArgb() ?: MiuixTheme.colorScheme.surfaceContainer.toArgb()
-            val bgLuminance = relativeLuminance(bgArgb)
+        UiMode.Miuix -> markdownColorsFrom(
+            containerColor = containerColor,
+            surfaceColor = MiuixTheme.colorScheme.surfaceContainer,
+            fgDefault = MiuixTheme.colorScheme.onSurface,
+            fgLink = MiuixTheme.colorScheme.primary,
+        )
 
-            fun makeVariant(delta: Float, ratio: Double): Int {
-                val candidate = adjustLightnessArgb(bgArgb, delta)
-                val madeLighter = delta > 0f
-                return ensureVisibleByMix(bgArgb, candidate, ratio, madeLighter)
-            }
-
-            val codeDelta = if (bgLuminance > 0.6) -0.05f else 0.05f
-            val rowAltDelta = if (bgLuminance > 0.6) -0.02f else 0.02f
-
-            MarkdownColors(
-                bgCode = cssColorFromArgb(makeVariant(codeDelta, 1.1)),
-                bgRowAlt = cssColorFromArgb(makeVariant(rowAltDelta, 1.05)),
-                fgDefault = cssColorFromArgb(MiuixTheme.colorScheme.onSurface.toArgb()),
-                fgLink = cssColorFromArgb(MiuixTheme.colorScheme.primary.toArgb())
-            )
-        }
+        UiMode.Coui -> markdownColorsFrom(
+            containerColor = containerColor,
+            surfaceColor = COUITheme.colorScheme.cardBackground,
+            fgDefault = COUITheme.colorScheme.labelPrimary,
+            fgLink = COUITheme.colorScheme.primary,
+        )
     }
+}
+
+/**
+ * Derives the code-block and alternating-row backgrounds from the surrounding surface, as the
+ * Miuix renderer always did. COUI has no per-elevation surface slots, so its variant passes the
+ * card fill instead.
+ */
+private fun markdownColorsFrom(
+    containerColor: androidx.compose.ui.graphics.Color?,
+    surfaceColor: androidx.compose.ui.graphics.Color,
+    fgDefault: androidx.compose.ui.graphics.Color,
+    fgLink: androidx.compose.ui.graphics.Color,
+): MarkdownColors {
+    val bgArgb = containerColor?.toArgb() ?: surfaceColor.toArgb()
+    val bgLuminance = relativeLuminance(bgArgb)
+
+    fun makeVariant(delta: Float, ratio: Double): Int {
+        val candidate = adjustLightnessArgb(bgArgb, delta)
+        val madeLighter = delta > 0f
+        return ensureVisibleByMix(bgArgb, candidate, ratio, madeLighter)
+    }
+
+    val codeDelta = if (bgLuminance > 0.6) -0.05f else 0.05f
+    val rowAltDelta = if (bgLuminance > 0.6) -0.02f else 0.02f
+
+    return MarkdownColors(
+        bgCode = cssColorFromArgb(makeVariant(codeDelta, 1.1)),
+        bgRowAlt = cssColorFromArgb(makeVariant(rowAltDelta, 1.05)),
+        fgDefault = cssColorFromArgb(fgDefault.toArgb()),
+        fgLink = cssColorFromArgb(fgLink.toArgb())
+    )
 }

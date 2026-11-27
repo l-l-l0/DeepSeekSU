@@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import io.github.suqi8.coui.kmp.basic.InfiniteProgressIndicator as CouiInfiniteProgressIndicator
+import io.github.suqi8.coui.kmp.theme.COUITheme
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
@@ -43,7 +45,10 @@ fun MarkdownContent(
     )
     val containerColor = when (uiMode) {
         UiMode.Material -> MaterialTheme.colorScheme.surfaceContainerHigh
-        UiMode.Miuix, UiMode.Coui -> null
+        UiMode.Miuix -> null
+        // COUI has no surfaceContainerHigh; the markdown body only derives its code/row tints
+        // from this color, so the card fill is the closest base.
+        UiMode.Coui -> COUITheme.colorScheme.cardBackground
     }
     Box(
         modifier = Modifier
@@ -73,7 +78,8 @@ fun MarkdownContent(
             ) {
                 when (LocalUiMode.current) {
                     UiMode.Material -> LoadingIndicator()
-                    UiMode.Miuix, UiMode.Coui -> InfiniteProgressIndicator()
+                    UiMode.Miuix -> InfiniteProgressIndicator()
+                    UiMode.Coui -> CouiInfiniteProgressIndicator()
                 }
             }
         }
