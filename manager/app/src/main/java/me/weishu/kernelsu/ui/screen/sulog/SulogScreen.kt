@@ -58,7 +58,8 @@ fun SulogScreen() {
 
     when (uiMode) {
         UiMode.Material -> SulogScreenMaterial(state, actions)
-        UiMode.Miuix, UiMode.Coui -> SulogScreenMiuix(state, actions)
+        UiMode.Miuix -> SulogScreenMiuix(state, actions)
+        UiMode.Coui -> SulogScreenCoui(state, actions)
     }
 }
 

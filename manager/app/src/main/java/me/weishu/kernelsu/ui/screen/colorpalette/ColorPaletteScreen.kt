@@ -63,7 +63,8 @@ fun ColorPaletteScreen() {
     )
 
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> ColorPaletteScreenMiuix(state, actions)
+        UiMode.Miuix -> ColorPaletteScreenMiuix(state, actions)
+        UiMode.Coui -> ColorPaletteScreenCoui(state, actions)
         UiMode.Material -> ColorPaletteScreenMaterial(state, actions)
     }
 }
