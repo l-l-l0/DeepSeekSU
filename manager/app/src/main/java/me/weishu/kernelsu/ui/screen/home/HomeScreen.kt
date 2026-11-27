@@ -80,7 +80,13 @@ fun HomePager(
     )
 
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> HomePagerMiuix(
+        UiMode.Miuix -> HomePagerMiuix(
+            state = uiState,
+            actions = actions,
+            bottomInnerPadding = bottomInnerPadding,
+        )
+
+        UiMode.Coui -> HomePagerCoui(
             state = uiState,
             actions = actions,
             bottomInnerPadding = bottomInnerPadding,
