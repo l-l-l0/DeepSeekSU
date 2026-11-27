@@ -217,6 +217,9 @@ class MainActivity : ComponentActivity() {
                     }
 
                     val navDisplay = @Composable {
+                        // Screens that have no COUI implementation yet keep their Miuix variant; the
+                        // shell above (scaffold, bars, rails) already reads the real UiMode.
+                        CompositionLocalProvider(LocalUiMode provides UiMode.Miuix) {
                         NavDisplay(
                             backStack = navigator.backStack,
                             effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
@@ -270,6 +273,7 @@ class MainActivity : ComponentActivity() {
                             entry<Route.Module>(swipeDismiss = swipeDismiss) { mainScreenEntry() }
                             entry<Route.Settings>(swipeDismiss = swipeDismiss) { mainScreenEntry() }
                         }
+                        }
                     }
 
                     when (uiMode) {
@@ -278,6 +282,8 @@ class MainActivity : ComponentActivity() {
                         ) { navDisplay() }
 
                         UiMode.Miuix -> Scaffold { navDisplay() }
+
+                        UiMode.Coui -> io.github.suqi8.coui.kmp.basic.Scaffold { navDisplay() }
                     }
                     SideEffect { contentReady = true }
                 }
@@ -376,6 +382,7 @@ fun MainScreen(
     val surfaceColor = when (uiMode) {
         UiMode.Material -> MaterialTheme.colorScheme.surface // Blur is not used in Material, this is just a placeholder
         UiMode.Miuix -> MiuixTheme.colorScheme.surface
+        UiMode.Coui -> io.github.suqi8.coui.kmp.theme.COUITheme.colorScheme.backgroundWithCard
     }
     val blurBackdrop = rememberBlurBackdrop(enableBlur)
 
@@ -471,6 +478,19 @@ fun MainScreen(
                         }
                     }
                 }
+
+                UiMode.Coui -> io.github.suqi8.coui.kmp.basic.Scaffold { _ ->
+                    Row {
+                        SideRail(navigationBadge)
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .consumeWindowInsets(startInsets)
+                        ) {
+                            pagerContent(navBarBottomPadding)
+                        }
+                    }
+                }
             }
         } else {
             val bottomBar = @Composable {
@@ -495,6 +515,10 @@ fun MainScreen(
                 }
 
                 UiMode.Miuix -> Scaffold(bottomBar = bottomBar) { innerPadding ->
+                    pagerContent(innerPadding.calculateBottomPadding())
+                }
+
+                UiMode.Coui -> io.github.suqi8.coui.kmp.basic.Scaffold(bottomBar = bottomBar) { innerPadding ->
                     pagerContent(innerPadding.calculateBottomPadding())
                 }
             }

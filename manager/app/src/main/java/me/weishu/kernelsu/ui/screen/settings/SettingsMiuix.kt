@@ -161,7 +161,7 @@ fun SettingPagerMiuix(
                                     tint = colorScheme.onBackground
                                 )
                             },
-                            selectedIndex = if (uiState.uiMode == UiMode.Material.value) 1 else 0,
+                            selectedIndex = UiMode.entries.indexOf(UiMode.fromValue(uiState.uiMode)),
                             onSelectedIndexChange = actions.onSetUiModeIndex
                         )
                         ArrowPreference(

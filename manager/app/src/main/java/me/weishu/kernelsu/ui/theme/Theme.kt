@@ -117,6 +117,11 @@ fun KernelSUTheme(
             appSettings = appSettings,
             content = content
         )
+
+        UiMode.Coui -> CouiKernelSUTheme(
+            appSettings = appSettings,
+            content = content
+        )
     }
 }
 

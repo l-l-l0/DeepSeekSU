@@ -232,6 +232,11 @@ dependencies {
     implementation(libs.miuix.preference)
     implementation(libs.miuix.blur)
 
+    implementation(libs.coui.ui)
+    implementation(libs.coui.icons)
+    implementation(libs.coui.preference)
+    implementation(libs.coui.squircle)
+
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp)
 

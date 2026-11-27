@@ -43,7 +43,7 @@ fun MarkdownContent(
     )
     val containerColor = when (uiMode) {
         UiMode.Material -> MaterialTheme.colorScheme.surfaceContainerHigh
-        UiMode.Miuix -> null
+        UiMode.Miuix, UiMode.Coui -> null
     }
     Box(
         modifier = Modifier
@@ -73,7 +73,7 @@ fun MarkdownContent(
             ) {
                 when (LocalUiMode.current) {
                     UiMode.Material -> LoadingIndicator()
-                    UiMode.Miuix -> InfiniteProgressIndicator()
+                    UiMode.Miuix, UiMode.Coui -> InfiniteProgressIndicator()
                 }
             }
         }
