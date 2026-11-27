@@ -54,7 +54,7 @@ import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.component.KsuIsValid
 import me.weishu.kernelsu.ui.component.dialog.rememberLoadingDialog
-import me.weishu.kernelsu.ui.component.miuix.SendLogDialog
+import me.weishu.kernelsu.ui.component.coui.SendLogDialogCoui
 import me.weishu.kernelsu.ui.component.uninstalldialog.UninstallDialog
 
 /**
@@ -466,7 +466,7 @@ fun SettingPagerCoui(
                         },
                         onClick = { showSendLogDialog.value = true },
                     )
-                    SendLogDialog(
+                    SendLogDialogCoui(
                         show = showSendLogDialog.value,
                         onDismissRequest = { showSendLogDialog.value = false },
                         loadingDialog = loadingDialog

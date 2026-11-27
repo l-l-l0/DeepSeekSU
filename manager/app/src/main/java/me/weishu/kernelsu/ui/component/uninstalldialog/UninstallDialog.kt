@@ -10,7 +10,8 @@ fun UninstallDialog(
     onDismissRequest: () -> Unit
 ) {
     when (LocalUiMode.current) {
-        UiMode.Miuix, UiMode.Coui -> UninstallDialogMiuix(show, onDismissRequest)
+        UiMode.Miuix -> UninstallDialogMiuix(show, onDismissRequest)
+        UiMode.Coui -> UninstallDialogCoui(show, onDismissRequest)
         UiMode.Material -> UninstallDialogMaterial(show, onDismissRequest)
     }
 }
