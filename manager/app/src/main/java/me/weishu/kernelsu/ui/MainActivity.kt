@@ -217,9 +217,6 @@ class MainActivity : ComponentActivity() {
                     }
 
                     val navDisplay = @Composable {
-                        // Screens that have no COUI implementation yet keep their Miuix variant; the
-                        // shell above (scaffold, bars, rails) already reads the real UiMode.
-                        CompositionLocalProvider(LocalUiMode provides UiMode.Miuix) {
                         NavDisplay(
                             backStack = navigator.backStack,
                             effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
@@ -272,7 +269,6 @@ class MainActivity : ComponentActivity() {
                             entry<Route.SuperUser>(swipeDismiss = swipeDismiss) { mainScreenEntry() }
                             entry<Route.Module>(swipeDismiss = swipeDismiss) { mainScreenEntry() }
                             entry<Route.Settings>(swipeDismiss = swipeDismiss) { mainScreenEntry() }
-                        }
                         }
                     }
 
